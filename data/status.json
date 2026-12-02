@@ -2,8 +2,8 @@
   "captures": {
     "mastercard": {
       "ok": true,
-      "at": "2026-12-02T02:13:13.119Z",
-      "count": 5
+      "at": "2026-12-02T02:15:07.910Z",
+      "count": 10
     },
     "kjourney": {
       "ok": false,
@@ -11,14 +11,14 @@
       "count": 28
     }
   },
-  "updated": "2026-12-02T02:15:04.831Z",
+  "updated": "2026-12-02T02:17:00.801Z",
   "validation": {
     "ok": true,
-    "at": "2026-12-02T02:15:04.831Z"
+    "at": "2026-12-02T02:17:00.801Z"
   },
   "push": {
     "ok": false,
-    "at": "2026-12-02T02:13:13Z",
+    "at": "2026-12-02T02:15:07Z",
     "detail": "push failed"
   },
   "date": "2026-12-02",
