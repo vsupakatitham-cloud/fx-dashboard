@@ -11,21 +11,26 @@
       "count": 20
     }
   },
-  "updated": "2026-12-06T17:16:04.459Z",
+  "updated": "2026-12-07T02:57:39.523Z",
   "validation": {
     "ok": true,
-    "at": "2026-12-05T02:06:50.631Z"
+    "at": "2026-12-07T02:57:39.523Z"
   },
   "push": {
     "ok": false,
-    "at": "2026-12-05T02:06:54Z",
+    "at": "2026-12-06T17:16:04Z",
     "detail": "push failed"
   },
-  "date": "2026-12-05",
+  "date": "2026-12-07",
   "collector": {
-    "ok": false,
-    "at": "2026-12-06T17:16:04.459Z",
-    "error": "All sources failed."
+    "ok": true,
+    "at": "2026-12-07T02:57:39.453Z",
+    "late": true,
+    "counts": {
+      "krungthai": 20,
+      "krungsri": 16,
+      "superrich": 20
+    }
   },
   "cloud_fallback": {
     "at": "2026-08-29T06:38:23.597Z",
