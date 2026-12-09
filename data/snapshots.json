@@ -74581,6 +74581,117 @@
             "sell": 0.345
           }
         }
+      },
+      "mastercard": {
+        "ts": "2026-12-08",
+        "reference": true,
+        "rates": {
+          "USD": {
+            "buy": 34,
+            "sell": 34
+          },
+          "EUR": {
+            "buy": 37.100771,
+            "sell": 37.100771
+          },
+          "JPY": {
+            "buy": 0.212328,
+            "sell": 0.212328
+          },
+          "GBP": {
+            "buy": 44.250955,
+            "sell": 44.250955
+          },
+          "CNY": {
+            "buy": 5.095465,
+            "sell": 5.095465
+          }
+        }
+      },
+      "kjourney": {
+        "ts": "2026-12-09",
+        "rates": {
+          "USD": {
+            "buy": null,
+            "sell": 33.99996
+          },
+          "EUR": {
+            "buy": null,
+            "sell": 36.99538
+          },
+          "GBP": {
+            "buy": null,
+            "sell": 44.27816
+          },
+          "JPY": {
+            "buy": null,
+            "sell": 0.21233
+          },
+          "CNY": {
+            "buy": null,
+            "sell": 5.09819
+          },
+          "HKD": {
+            "buy": null,
+            "sell": 4.34309
+          },
+          "KRW": {
+            "buy": null,
+            "sell": 0.02592
+          },
+          "SGD": {
+            "buy": null,
+            "sell": 26.31572
+          },
+          "AED": {
+            "buy": null,
+            "sell": 9.25926
+          },
+          "AUD": {
+            "buy": null,
+            "sell": 22.41273
+          },
+          "CAD": {
+            "buy": null,
+            "sell": 23.88305
+          },
+          "CHF": {
+            "buy": null,
+            "sell": 39.94344
+          },
+          "DKK": {
+            "buy": null,
+            "sell": 4.95121
+          },
+          "INR": {
+            "buy": null,
+            "sell": 0.36773
+          },
+          "NOK": {
+            "buy": null,
+            "sell": 3.45324
+          },
+          "NZD": {
+            "buy": null,
+            "sell": 18.42113
+          },
+          "QAR": {
+            "buy": null,
+            "sell": 9.32862
+          },
+          "SAR": {
+            "buy": null,
+            "sell": 9.05699
+          },
+          "SEK": {
+            "buy": null,
+            "sell": 3.30253
+          },
+          "TWD": {
+            "buy": null,
+            "sell": 1.03177
+          }
+        }
       }
     }
   }
