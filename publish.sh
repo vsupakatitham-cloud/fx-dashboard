@@ -6,6 +6,28 @@ cd "$(dirname "$0")" || exit 1
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "not a git repo"; exit 0; }
 git remote get-url origin >/dev/null 2>&1 || { echo "no 'origin' remote set yet — skipping push"; exit 0; }
 
+# The cloud fallback bot also commits to main; a plain push is rejected as
+# non-fast-forward forever once it has. Merge origin/main first, rebuilding the
+# data files from both sides (merge-remote.js) instead of trusting the text merge.
+sync_and_push() {
+  git fetch -q origin main || return 1
+  if ! git merge-base --is-ancestor origin/main HEAD; then
+    local pre
+    pre=$(git rev-parse HEAD)
+    if ! git merge -q --no-edit -X ours -m "merge origin/main into local data" origin/main; then
+      git merge --abort 2>/dev/null
+      return 1
+    fi
+    if ! node merge-remote.js "$pre" origin/main; then
+      git reset -q --hard "$pre"
+      return 1
+    fi
+    git add data/snapshots.json data/snapshots.js data/snapshots.csv data/status.json
+    git commit -q --amend --no-edit
+  fi
+  git push -q origin main
+}
+
 # Validation gate (roadmap 0.3): refuse to publish a broken/anomalous snapshot.
 # validate.js writes the quarantine file + status.json entry itself; we revert the
 # data files to the last published state and push ONLY the status file, so the
@@ -16,7 +38,7 @@ if ! node validate.js; then
   git add data/status.json 2>/dev/null
   if ! git diff --cached --quiet; then
     git commit -q -m "status: data anomaly — snapshot quarantined, not published"
-    git push -q origin main || echo "status push failed"
+    sync_and_push || echo "status push failed"
   fi
   exit 1
 fi
@@ -28,7 +50,7 @@ if git diff --cached --quiet; then
   exit 0
 fi
 git commit -q -m "data: update FX snapshots $(date +%F)"
-if git push -q origin main; then
+if sync_and_push; then
   echo "published to GitHub Pages"
   node status.js merge "{\"push\":{\"ok\":true,\"at\":\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\",\"detail\":\"published\"}}" 2>/dev/null
 else
