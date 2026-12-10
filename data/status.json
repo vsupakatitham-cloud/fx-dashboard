@@ -11,15 +11,15 @@
       "count": 20
     }
   },
-  "updated": "2026-12-10T03:17:53.119Z",
+  "updated": "2026-12-10T03:38:12.081Z",
   "validation": {
     "ok": true,
-    "at": "2026-12-10T03:17:53.118Z"
+    "at": "2026-12-10T03:38:12.081Z"
   },
   "push": {
-    "ok": false,
-    "at": "2026-12-10T03:15:31Z",
-    "detail": "push failed"
+    "ok": true,
+    "at": "2026-12-10T03:18:04Z",
+    "detail": "published"
   },
   "date": "2026-12-10",
   "collector": {
@@ -27,7 +27,7 @@
     "at": "2026-12-10T02:20:54.910Z",
     "late": false,
     "counts": {
-      "krungthai": 0,
+      "krungthai": 20,
       "krungsri": 16,
       "superrich": 20
     }
