@@ -21,6 +21,14 @@ else
   echo "----- run $(date) -----" >> logs/collect.log
 fi
 
+# launchd usually fires this inside a DarkWake, where Chrome can't run its 09:00
+# alarm (2026-12-11: collector ran 09:01, extension captures waited until 11:14).
+# Declaring user activity promotes it to a full wake; then hold the system awake
+# (display may sleep) for the extension's ~75-min Mastercard capture. Needs
+# AbandonProcessGroup in the plist so launchd doesn't kill it when we exit.
+caffeinate -u -t 5 >/dev/null 2>&1
+caffeinate -i -t 5400 >/dev/null 2>&1 &!
+
 # Collect with retries: launchd fires missed 09:00 runs on WAKE, including
 # DarkWakes that have no network (seen 2026-07-12: all sources
 # ERR_INTERNET_DISCONNECTED, run burned). Retrying with a pause rides out

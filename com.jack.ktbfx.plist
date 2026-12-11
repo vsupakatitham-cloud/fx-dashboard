@@ -22,6 +22,9 @@
   <!-- If the Mac was asleep/off at 09:05, run as soon as it wakes. -->
   <key>RunAtLoad</key><false/>
 
+  <!-- Let run.sh's background caffeinate outlive the script. -->
+  <key>AbandonProcessGroup</key><true/>
+
   <key>StandardOutPath</key>
   <string>/Users/jack/fx-dashboard/logs/launchd.out.log</string>
   <key>StandardErrorPath</key>

@@ -127,6 +127,12 @@ async function catchUpIfMissed() {
 chrome.runtime.onStartup.addListener(catchUpIfMissed);
 catchUpIfMissed();
 
+// Hourly retry: a capture that finished partial (e.g. Akamai bans past maxReloads)
+// otherwise waits for tomorrow's alarm or a Chrome restart. The guards above make
+// this a no-op once the server has all currencies or while a capture is running.
+chrome.alarms.create('fxRetry', { periodInMinutes: 60 });
+chrome.alarms.onAlarm.addListener((a) => { if (a.name === 'fxRetry') catchUpIfMissed(); });
+
 // Toolbar button = manual "capture now" for both sources (ignores the once-a-day guard).
 chrome.action.onClicked.addListener(() => {
   openIfNeeded(MASTERCARD_URL, 'lastRun', true);

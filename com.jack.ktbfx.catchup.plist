@@ -21,6 +21,9 @@
   <key>RunAtLoad</key><true/>
   <key>StartInterval</key><integer>3600</integer>
 
+  <!-- Let run.sh's background caffeinate outlive the script. -->
+  <key>AbandonProcessGroup</key><true/>
+
   <key>StandardOutPath</key>
   <string>/Users/jack/fx-dashboard/logs/catchup.out.log</string>
   <key>StandardErrorPath</key>
