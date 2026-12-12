@@ -36,7 +36,8 @@ caffeinate -i -t 5400 >/dev/null 2>&1 &!
 # (with network) on the next real wake.
 attempt=1
 while true; do
-  /usr/bin/env node collect.js >> logs/collect.log 2>&1
+  # Under the data-write lock (lock.sh) so it never interleaves with a server merge/publish.
+  /bin/sh ./lock.sh /usr/bin/env node collect.js >> logs/collect.log 2>&1
   rc=$?
   echo "exit: $rc" >> logs/collect.log
   [[ $rc -eq 0 ]] && break

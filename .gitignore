@@ -10,3 +10,6 @@ Screenshot*.png
 
 # Quarantined (validation-failed) snapshots — never published
 quarantine/
+
+# Cross-process data-write lock (lock.sh)
+.write.lock/

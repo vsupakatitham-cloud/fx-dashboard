@@ -8,15 +8,34 @@ const { execFile } = require('child_process');
 
 const ROOT = __dirname;
 const PORT = process.env.PORT || 8777;
-const status = require('./status');
 
-// Record a capture's outcome in data/status.json (count parsed from the merge log,
-// e.g. "Merged kjourney into 2026-07-02: 20 currencies").
-function recordCapture(name, mergeLog, received, ok) {
+// Record a capture's outcome in data/status.json. Called AFTER publish, and checks
+// what today's snapshot on disk actually holds for the source rather than trusting
+// the merge log ("Merged kjourney into …: 20 currencies"): on 2026-12-12 the merge
+// succeeded, a concurrent publish then dropped it, and status still said ok/20.
+// ok is true only if the merge succeeded AND the snapshot still has at least as many
+// currencies as the merge reported.
+function recordCapture(name, mergeLog, received, mergeOk) {
   const m = (mergeLog || '').match(/:\s*(\d+)\s+currencies/);
-  try {
-    status.merge({ captures: { [name]: { ok, at: new Date().toISOString(), count: m ? +m[1] : received } } });
-  } catch (e) { /* best effort */ }
+  const merged = m ? +m[1] : null;
+  let inSnapshot = 0;
+  try { inSnapshot = (todayProgress().sources[name] || []).length; } catch { /* no snapshot */ }
+  const entry = { ok: false, at: new Date().toISOString(), count: inSnapshot };
+  if (!mergeOk) entry.error = `merge failed: ${(mergeLog || '').trim().slice(0, 200) || 'no output'}`;
+  else if (!inSnapshot) entry.error = `merged ${merged ?? received} but today's snapshot has no ${name} block after publish`;
+  else if (merged != null && inSnapshot < merged) entry.error = `merged ${merged} but today's snapshot has only ${inSnapshot} after publish`;
+  else entry.ok = true;
+  if (!entry.ok) console.log(`[capture ${name}] NOT ok: ${entry.error}`);
+  statusMerge({ captures: { [name]: entry } });
+}
+
+// status.json is rewritten by publish.sh/merge-remote.js too, so write it under the
+// same cross-process lock (lock.sh) instead of in-process.
+function statusMerge(patch, cb) {
+  execFile('/bin/sh', ['lock.sh', 'node', 'status.js', 'merge', JSON.stringify(patch)], { cwd: ROOT }, (err, out, errOut) => {
+    if (err) console.log(`[status] write failed: ${((errOut || '') + (out || '')).trim() || err.message}`);
+    if (cb) cb(err);
+  });
 }
 const TYPES = { '.html':'text/html', '.js':'text/javascript', '.json':'application/json',
   '.css':'text/css', '.csv':'text/csv', '.png':'image/png', '.svg':'image/svg+xml' };
@@ -86,7 +105,7 @@ function ensureSnapshot(cb) {
     if (hasTodaySnapshot()) return cb(null);
     if (++n >= MAX_ATTEMPTS) {
       console.log('[/mc] snapshot still missing after wait — running collect.js fallback');
-      return execFile('node', ['collect.js'], { cwd: ROOT }, () => cb('fallback-collect'));
+      return execFile('/bin/sh', ['lock.sh', 'node', 'collect.js'], { cwd: ROOT }, () => cb('fallback-collect'));
     }
     setTimeout(tick, 10000);
   };
@@ -94,11 +113,13 @@ function ensureSnapshot(cb) {
 }
 
 // Merge scripts rewrite snapshots.json whole, so two running at once (a backfill post
-// and a late daily capture) could drop one's update. Run them one at a time.
+// and a late daily capture) could drop one's update. Run them one at a time in this
+// process, and under the cross-process data-write lock (lock.sh) so they also never
+// overlap collect.js or a publish.sh started by run.sh.
 let mergeChain = Promise.resolve();
 function runMerge(args, cb) {
   mergeChain = mergeChain.then(() => new Promise((done) =>
-    execFile('node', args, { cwd: ROOT }, (err, out, errOut) => { done(); cb(err, out, errOut); })));
+    execFile('/bin/sh', ['lock.sh', 'node', ...args], { cwd: ROOT }, (err, out, errOut) => { done(); cb(err, out, errOut); })));
 }
 
 function handleMcPost(req, res) {
@@ -204,14 +225,11 @@ function handleCaptureFailed(req, res) {
     const error = String(p.error || 'capture incomplete').slice(0, 300);
     let count = 0;
     try { count = (todayProgress().sources[p.source] || []).length; } catch { /* no snapshot yet */ }
-    try {
-      status.merge({ captures: { [p.source]: { ok: false, at: new Date().toISOString(), count, missing, error } } });
-    } catch (e) { /* best effort */ }
     console.log(`[/capture-failed ${p.source}] ${new Date().toISOString()} have ${count}, missing ${missing.join(',') || '-'}: ${error}`);
-    execFile('/bin/zsh', ['publish.sh'], { cwd: ROOT }, (pErr, pOut, pErrOut) => {
+    statusMerge({ captures: { [p.source]: { ok: false, at: new Date().toISOString(), count, missing, error } } }, () => execFile('/bin/zsh', ['publish.sh'], { cwd: ROOT }, (pErr, pOut, pErrOut) => {
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ ok: true, count, publish: ((pOut || '') + (pErrOut || '')).trim() }));
-    });
+    }));
   });
 }
 
@@ -238,14 +256,11 @@ function handleBackfillDone(req, res) {
     try { remaining = backfillTodo(p.from, p.to).length; } catch { /* snapshots unreadable */ }
     const dropped = (Array.isArray(p.dropped) ? p.dropped : []).filter((x) => /^\d{4}-\d{2}-\d{2}:[A-Z]{3}$/.test(x));
     const error = p.error && remaining !== 0 ? String(p.error).slice(0, 300) : null;
-    try {
-      status.merge({ backfill: { at: new Date().toISOString(), from: p.from, to: p.to, remaining, dropped: dropped.slice(0, 40), error } });
-    } catch (e) { /* best effort */ }
     console.log(`[/mc-backfill-done] ${p.from}..${p.to}: ${remaining} still missing, ${dropped.length} unavailable${error ? ' — last error: ' + error : ''}`);
-    execFile('/bin/zsh', ['publish.sh'], { cwd: ROOT }, (pErr, pOut, pErrOut) => {
+    statusMerge({ backfill: { at: new Date().toISOString(), from: p.from, to: p.to, remaining, dropped: dropped.slice(0, 40), error } }, () => execFile('/bin/zsh', ['publish.sh'], { cwd: ROOT }, (pErr, pOut, pErrOut) => {
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ remaining, dropped: dropped.length, publish: ((pOut || '') + (pErrOut || '')).trim() }));
-    });
+    }));
   });
 }
 

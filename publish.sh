@@ -3,6 +3,11 @@
 # No-ops cleanly if there's no remote yet or no data changes.
 cd "$(dirname "$0")" || exit 1
 
+# Hold the data-write lock for the whole commit/sync/push (see lock.sh). Otherwise a
+# capture merging into the working tree while merge-remote.js rebuilds snapshots.json
+# from commits gets silently dropped (K-Journey, 2026-12-12).
+[[ -n "$FX_LOCK_HELD" ]] || exec /bin/sh ./lock.sh /bin/zsh ./publish.sh "$@"
+
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "not a git repo"; exit 0; }
 git remote get-url origin >/dev/null 2>&1 || { echo "no 'origin' remote set yet — skipping push"; exit 0; }
 
