@@ -78417,6 +78417,91 @@
             "sell": 0.36
           }
         }
+      },
+      "kjourney": {
+        "ts": "2026-12-18",
+        "rates": {
+          "USD": {
+            "buy": null,
+            "sell": 34.17997
+          },
+          "EUR": {
+            "buy": null,
+            "sell": 36.6854
+          },
+          "GBP": {
+            "buy": null,
+            "sell": 43.76406
+          },
+          "JPY": {
+            "buy": null,
+            "sell": 0.21224
+          },
+          "CNY": {
+            "buy": null,
+            "sell": 5.09424
+          },
+          "HKD": {
+            "buy": null,
+            "sell": 4.3643
+          },
+          "KRW": {
+            "buy": null,
+            "sell": 0.02545
+          },
+          "SGD": {
+            "buy": null,
+            "sell": 26.2781
+          },
+          "AED": {
+            "buy": null,
+            "sell": 9.30873
+          },
+          "AUD": {
+            "buy": null,
+            "sell": 22.05972
+          },
+          "CAD": {
+            "buy": null,
+            "sell": 23.68506
+          },
+          "CHF": {
+            "buy": null,
+            "sell": 39.45489
+          },
+          "DKK": {
+            "buy": null,
+            "sell": 4.9074
+          },
+          "INR": {
+            "buy": null,
+            "sell": 0.37116
+          },
+          "NOK": {
+            "buy": null,
+            "sell": 3.41903
+          },
+          "NZD": {
+            "buy": null,
+            "sell": 18.29649
+          },
+          "QAR": {
+            "buy": null,
+            "sell": 9.37717
+          },
+          "SAR": {
+            "buy": null,
+            "sell": 9.11344
+          },
+          "SEK": {
+            "buy": null,
+            "sell": 3.24414
+          },
+          "TWD": {
+            "buy": null,
+            "sell": 1.03225
+          }
+        }
       }
     }
   }
