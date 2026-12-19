@@ -13,10 +13,10 @@
       "error": "merge failed: No snapshot for 2026-12-19. Run collect.js first."
     }
   },
-  "updated": "2026-12-19T04:07:14.285Z",
+  "updated": "2026-12-19T05:07:33.902Z",
   "validation": {
     "ok": false,
-    "at": "2026-12-19T04:07:14.285Z",
+    "at": "2026-12-19T05:07:33.902Z",
     "issues": [
       "superrich.NOK.buy: ratio vs krungthai shifted 4.1% from its 7-day norm — denomination/feed switch?"
     ]
@@ -29,7 +29,7 @@
   "date": "2026-12-19",
   "collector": {
     "ok": true,
-    "at": "2026-12-19T04:07:14.213Z",
+    "at": "2026-12-19T05:07:33.830Z",
     "late": true,
     "counts": {
       "krungthai": 20,
