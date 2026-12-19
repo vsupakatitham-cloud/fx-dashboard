@@ -13,7 +13,7 @@
       "error": "merge failed: No snapshot for 2026-12-19. Run collect.js first."
     }
   },
-  "updated": "2026-12-19T07:08:10.619Z",
+  "updated": "2026-12-19T07:43:10.749Z",
   "validation": {
     "ok": false,
     "at": "2026-12-19T07:08:10.619Z",
@@ -38,8 +38,8 @@
     }
   },
   "cloud_fallback": {
-    "at": "2026-12-15T21:30:39.883Z",
-    "date": "2026-12-16",
+    "at": "2026-12-19T07:43:10.749Z",
+    "date": "2026-12-19",
     "count": 20
   },
   "backfill": {
