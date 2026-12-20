@@ -2,7 +2,7 @@
   "captures": {
     "mastercard": {
       "ok": false,
-      "at": "2026-12-20T02:04:05.454Z",
+      "at": "2026-12-20T02:08:59.859Z",
       "count": 0,
       "error": "merge failed: No snapshot for 2026-12-20. Run collect.js first."
     },
@@ -13,7 +13,7 @@
       "error": "merge failed: No snapshot for 2026-12-20. Run collect.js first."
     }
   },
-  "updated": "2026-12-20T02:08:53.219Z",
+  "updated": "2026-12-20T02:13:46.196Z",
   "validation": {
     "ok": false,
     "at": "2026-12-20T02:08:45.420Z",
@@ -23,13 +23,13 @@
   },
   "push": {
     "ok": true,
-    "at": "2026-12-20T02:04:05Z",
+    "at": "2026-12-20T02:08:59Z",
     "detail": "published"
   },
   "date": "2026-12-20",
   "collector": {
     "ok": false,
-    "at": "2026-12-20T02:08:53.219Z",
+    "at": "2026-12-20T02:13:46.196Z",
     "error": "browserType.launch: Executable doesn't exist at /Users/jack/Library/Caches/ms-playwright/chromium_headless_shell-1223/chrome-headless-shell-mac-arm64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
   },
   "cloud_fallback": {
