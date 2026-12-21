@@ -13,7 +13,7 @@
       "error": "merge failed: No snapshot for 2026-12-21. Run collect.js first."
     }
   },
-  "updated": "2026-12-21T02:14:37.389Z",
+  "updated": "2026-12-21T02:18:36.482Z",
   "validation": {
     "ok": false,
     "at": "2026-12-21T02:14:37.389Z",
@@ -28,14 +28,9 @@
   },
   "date": "2026-12-21",
   "collector": {
-    "ok": true,
-    "at": "2026-12-21T02:14:37.315Z",
-    "late": false,
-    "counts": {
-      "krungthai": 20,
-      "krungsri": 16,
-      "superrich": 20
-    }
+    "ok": false,
+    "at": "2026-12-21T02:18:36.482Z",
+    "error": "browserType.launch: Executable doesn't exist at /Users/jack/Library/Caches/ms-playwright/chromium_headless_shell-1223/chrome-headless-shell-mac-arm64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
   },
   "cloud_fallback": {
     "at": "2026-12-20T07:53:25.199Z",
