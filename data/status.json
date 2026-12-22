@@ -1,10 +1,9 @@
 {
   "captures": {
     "mastercard": {
-      "ok": false,
-      "at": "2026-12-21T02:18:43.754Z",
-      "count": 0,
-      "error": "merge failed: No snapshot for 2026-12-21. Run collect.js first."
+      "ok": true,
+      "at": "2026-12-22T02:01:47.649Z",
+      "count": 5
     },
     "kjourney": {
       "ok": false,
@@ -13,14 +12,14 @@
       "error": "merge failed: No snapshot for 2026-12-21. Run collect.js first."
     }
   },
-  "updated": "2026-12-22T02:01:41.058Z",
+  "updated": "2026-12-22T02:01:48.366Z",
   "validation": {
     "ok": true,
-    "at": "2026-12-22T02:01:41.058Z"
+    "at": "2026-12-22T02:01:48.366Z"
   },
   "push": {
     "ok": true,
-    "at": "2026-12-22T02:01:40Z",
+    "at": "2026-12-22T02:01:47Z",
     "detail": "published"
   },
   "date": "2026-12-22",
