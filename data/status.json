@@ -13,21 +13,21 @@
       "error": "merge failed: No snapshot for 2026-12-23. Run collect.js first."
     }
   },
-  "updated": "2026-12-23T02:32:39.136Z",
+  "updated": "2026-12-24T02:01:28.724Z",
   "validation": {
     "ok": true,
-    "at": "2026-12-23T02:32:39.136Z"
+    "at": "2026-12-24T02:01:28.724Z"
   },
   "push": {
     "ok": true,
-    "at": "2026-12-23T02:18:42Z",
+    "at": "2026-12-23T02:32:46Z",
     "detail": "published"
   },
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "collector": {
     "ok": true,
-    "at": "2026-12-23T02:32:39.064Z",
-    "late": true,
+    "at": "2026-12-24T02:01:28.650Z",
+    "late": false,
     "counts": {
       "krungthai": 20,
       "krungsri": 16,
