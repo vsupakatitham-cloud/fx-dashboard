@@ -13,14 +13,14 @@
       "error": "merge failed: No snapshot for 2026-12-23. Run collect.js first."
     }
   },
-  "updated": "2026-12-24T02:01:28.724Z",
+  "updated": "2026-12-24T02:01:36.332Z",
   "validation": {
     "ok": true,
-    "at": "2026-12-24T02:01:28.724Z"
+    "at": "2026-12-24T02:01:36.332Z"
   },
   "push": {
     "ok": true,
-    "at": "2026-12-23T02:32:46Z",
+    "at": "2026-12-24T02:01:35Z",
     "detail": "published"
   },
   "date": "2026-12-24",
