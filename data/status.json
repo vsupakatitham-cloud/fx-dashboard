@@ -7,20 +7,19 @@
       "error": "merge failed: No snapshot for 2026-12-23. Run collect.js first."
     },
     "kjourney": {
-      "ok": false,
-      "at": "2026-12-23T02:02:58.563Z",
-      "count": 0,
-      "error": "merge failed: No snapshot for 2026-12-23. Run collect.js first."
+      "ok": true,
+      "at": "2026-12-24T02:01:42.953Z",
+      "count": 20
     }
   },
-  "updated": "2026-12-24T02:01:36.332Z",
+  "updated": "2026-12-24T02:01:43.430Z",
   "validation": {
     "ok": true,
-    "at": "2026-12-24T02:01:36.332Z"
+    "at": "2026-12-24T02:01:43.430Z"
   },
   "push": {
     "ok": true,
-    "at": "2026-12-24T02:01:35Z",
+    "at": "2026-12-24T02:01:42Z",
     "detail": "published"
   },
   "date": "2026-12-24",
