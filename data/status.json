@@ -2,8 +2,8 @@
   "captures": {
     "mastercard": {
       "ok": true,
-      "at": "2026-12-31T02:05:50.433Z",
-      "count": 15
+      "at": "2026-12-31T02:07:50.344Z",
+      "count": 20
     },
     "kjourney": {
       "ok": true,
@@ -11,20 +11,20 @@
       "count": 20
     }
   },
-  "updated": "2026-12-31T02:07:43.218Z",
+  "updated": "2027-01-01T02:06:07.371Z",
   "validation": {
     "ok": true,
-    "at": "2026-12-31T02:07:43.217Z"
+    "at": "2027-01-01T02:06:07.371Z"
   },
   "push": {
     "ok": true,
-    "at": "2026-12-31T02:05:50Z",
+    "at": "2026-12-31T02:07:50Z",
     "detail": "published"
   },
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "collector": {
     "ok": true,
-    "at": "2026-12-31T02:01:33.417Z",
+    "at": "2027-01-01T02:06:07.293Z",
     "late": false,
     "counts": {
       "krungthai": 20,
