@@ -83499,6 +83499,117 @@
             "sell": 0.35
           }
         }
+      },
+      "kjourney": {
+        "ts": "2027-01-02",
+        "rates": {
+          "USD": {
+            "buy": null,
+            "sell": 34.19002
+          },
+          "EUR": {
+            "buy": null,
+            "sell": 36.2825
+          },
+          "GBP": {
+            "buy": null,
+            "sell": 43.54092
+          },
+          "JPY": {
+            "buy": null,
+            "sell": 0.21079
+          },
+          "CNY": {
+            "buy": null,
+            "sell": 5.12834
+          },
+          "HKD": {
+            "buy": null,
+            "sell": 4.3607
+          },
+          "KRW": {
+            "buy": null,
+            "sell": 0.02581
+          },
+          "SGD": {
+            "buy": null,
+            "sell": 26.29392
+          },
+          "AED": {
+            "buy": null,
+            "sell": 9.31125
+          },
+          "AUD": {
+            "buy": null,
+            "sell": 22.22691
+          },
+          "CAD": {
+            "buy": null,
+            "sell": 23.73645
+          },
+          "CHF": {
+            "buy": null,
+            "sell": 39.41213
+          },
+          "DKK": {
+            "buy": null,
+            "sell": 4.85359
+          },
+          "INR": {
+            "buy": null,
+            "sell": 0.36592
+          },
+          "NOK": {
+            "buy": null,
+            "sell": 3.4361
+          },
+          "NZD": {
+            "buy": null,
+            "sell": 18.3224
+          },
+          "QAR": {
+            "buy": null,
+            "sell": 9.37998
+          },
+          "SAR": {
+            "buy": null,
+            "sell": 9.11129
+          },
+          "SEK": {
+            "buy": null,
+            "sell": 3.23508
+          },
+          "TWD": {
+            "buy": null,
+            "sell": 1.03215
+          }
+        }
+      },
+      "mastercard": {
+        "ts": "2027-01-01",
+        "reference": true,
+        "rates": {
+          "USD": {
+            "buy": 34.19,
+            "sell": 34.19
+          },
+          "EUR": {
+            "buy": 36.285834,
+            "sell": 36.285834
+          },
+          "JPY": {
+            "buy": 0.210815,
+            "sell": 0.210815
+          },
+          "GBP": {
+            "buy": 43.540939,
+            "sell": 43.540939
+          },
+          "CNY": {
+            "buy": 5.131168,
+            "sell": 5.131168
+          }
+        }
       }
     }
   }
